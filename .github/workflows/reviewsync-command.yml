@@ -1,0 +1,42 @@
+name: ReviewSync (Command)
+
+on:
+  issue_comment:
+    types:
+      - created
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  command-synthesis:
+    if: >
+      github.event.issue.pull_request &&
+      (
+        contains(github.event.comment.body, '@reviewsync') ||
+        contains(github.event.comment.body, '/reviewsync')
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build action
+        run: npm run build
+
+      - name: Run ReviewSync
+        run: node dist/main.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_GITHUB-TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_GEMINI-API-KEY: ${{ secrets.GEMINI_API_KEY }}

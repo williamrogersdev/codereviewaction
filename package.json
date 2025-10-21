@@ -1,0 +1,33 @@
+{
+  "name": "reviewsync",
+  "version": "0.1.0",
+  "description": "ReviewSync GitHub Action for synthesizing AI and human code review feedback into a single summary.",
+  "main": "dist/main.js",
+  "types": "dist/main.d.ts",
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "clean": "rimraf dist",
+    "prepare": "npm run build"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0",
+    "@google/generative-ai": "^0.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.4.5"
+  },
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "actions",
+    "ai",
+    "code-review",
+    "synthesis"
+  ]
+}

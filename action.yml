@@ -1,0 +1,39 @@
+name: "ReviewSync"
+description: "Synthesize AI and human code review feedback into a single actionable summary."
+author: "ReviewSync"
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  github-token:
+    description: "GitHub token with permission to read PR comments and create/update comments."
+    required: true
+  gemini-api-key:
+    description: "Google Gemini API key used for generating the synthesis."
+    required: true
+  auto-delay:
+    description: "Delay (seconds) before running in auto-trigger mode."
+    required: false
+    default: "90"
+  include-human:
+    description: "Include human comments when synthesizing (used primarily for manual triggers)."
+    required: false
+    default: "false"
+  specific-bots:
+    description: "Comma separated list of bot usernames to include."
+    required: false
+    default: ""
+  pr-number:
+    description: "Pull request number to analyze (used for manual workflow dispatch)."
+    required: false
+
+outputs:
+  synthesis-posted:
+    description: "True if a synthesis comment was posted or updated."
+  comments-analyzed:
+    description: "Number of comments analyzed in the synthesis."
+
+runs:
+  using: "node20"
+  main: "dist/main.js"
